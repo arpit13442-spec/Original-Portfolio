@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arpit Kumar — Cybersecurity Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of a first-year university student pursuing cybersecurity engineering, featuring entry-level internship experience, security projects, and certificates.">
+  <meta name="theme-color" content="#0E1416">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080F11' stroke='%230AD9F8' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%239FEDFF' font-family='monospace' font-size='13' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E">
+
+  <!-- Self-hosted fonts (@font-face lives in styles/main.css, font-display: swap) + LCP image preload -->
+  <link rel="preload" href="./assets/fonts/MonaSans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Commissioner-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/hero-core-01.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <!-- Persistent 3D Animated Background Across Every Scrolled Section -->
+  <div id="global-bg-3d-layer" class="global-bg-3d-layer" aria-hidden="true">
+    <img
+      id="global-bg-3d-img"
+      src="./assets/hero-bg-3d.webp"
+      alt=""
+      width="1376"
+      height="768"
+      decoding="async"
+      class="motion-layer global-bg-3d-img"
+    >
+    <div class="global-bg-grid"></div>
+    <div class="global-bg-scrim"></div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Go to top of page">
+        <span class="brand-badge" id="nav-monogram" aria-hidden="true">AK</span>
+        <span class="brand-name" id="nav-name">Arpit Kumar</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#top" class="nav-link" data-nav-section="top">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-nav-section="skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link" data-nav-section="experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-nav-section="projects">Projects</a></li>
+          <li><a href="#cyber-guide" class="nav-link" data-nav-section="cyber-guide">Guide</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Right Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Book a Meet</span>
+        </button>
+        <a href="./assets/resume-placeholder.html" download="Arpit_Kumar_Cybersecurity_Resume.html" class="btn btn-secondary btn-sm" id="nav-resume-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Accessible Mobile Menu Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#top" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link">Skills &amp; Certificates</a></li>
+          <li><a href="#experience" class="mobile-nav-link">Experience</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#cyber-guide" class="mobile-nav-link">Cybersecurity Guide</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-primary btn-full" data-open-booking>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Book a Meet</span>
+        </button>
+        <a href="./assets/resume-placeholder.html" download="Arpit_Kumar_Cybersecurity_Resume.html" class="btn btn-secondary btn-full" id="mobile-resume-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ================================================================
+         1. HERO SECTION (Pinned Scroll-Driven Reference Scene)
+         ================================================================ -->
+    <section id="top" aria-label="Introduction" class="hero-track">
+      <div class="hero-sticky">
+        <!-- Ambient Hero Particle & Depth Overlay (lets persistent 3D background shine cleanly) -->
+        <div id="bg-sequence-layer" class="hero-bg-sequence" aria-hidden="true">
+          <!-- Depth-parallax wrapper (moves opposite to hero foreground) -->
+          <div class="hero-parallax-bg" data-hero-parallax-bg>
+            <div class="hero-grid-overlay"></div>
+            <canvas id="hero-ambient-canvas" class="hero-ambient-canvas"></canvas>
+            <div class="hero-scrim-horizontal"></div>
+            <div class="hero-scrim-vertical"></div>
+          </div>
+          <!-- Cursor spotlight (injected/driven by js/hero-interactions.js on fine-pointer devices) -->
+          <div class="hero-spotlight" data-hero-spotlight aria-hidden="true">
+            <div class="hero-spotlight-glow"></div>
+            <div class="hero-spotlight-reveal"><div class="hero-dotgrid"></div></div>
+          </div>
+        </div>
+
+        <!-- Hero Main Composition -->
+        <div class="container hero-grid">
+          <!-- Editorial Copy & CTAs -->
+          <div class="hero-copy">
+            <!-- Small Circular Intro Profile Card -->
+            <div class="hero-identity-row">
+              <div class="hero-avatar-block">
+                <div class="hero-avatar-ring">
+                  <div class="hero-avatar-inner" id="hero-avatar-frame">
+                    <!-- Populated dynamically by app.js -->
+                  </div>
+                </div>
+                <span class="hero-avatar-name" id="hero-profile-name">Arpit Kumar</span>
+              </div>
+
+              <div class="hero-eyebrow-row">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="eyebrow-label" id="hero-role-label">FIRST-YEAR CYBERSECURITY STUDENT</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title" id="hero-headline">Securing what’s next.</h1>
+
+            <p class="hero-summary" id="hero-summary">
+              First-year university student pursuing cybersecurity engineering—building practical skills across network defense, log analysis, and secure systems.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary btn-lg">
+                <span>View Projects</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-lg" data-open-booking>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>Book a Meet</span>
+              </button>
+            </div>
+
+            <!-- Subtle Metadata Strip -->
+            <div class="hero-meta-strip" aria-label="Quick profile status">
+              <div class="hero-meta-pill">
+                <span class="meta-key">Track</span>
+                <span class="meta-val" id="hero-track-val">First-Year Undergraduate · Netaji Shubhas University</span>
+              </div>
+              <div class="hero-meta-pill">
+                <span class="meta-key">Based in</span>
+                <span class="meta-val" id="hero-location-val">Jamshedpur, India</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinematic 3D Server Core Scene -->
+          <div class="hero-visual-col">
+            <div class="hero-scene-wrapper" id="hero-scene-wrapper">
+              <!-- Floating 3D cyber accents -->
+              <div class="floating-node floating-node-top motion-layer" aria-hidden="true">
+                <span class="node-dot"></span>
+                <span>PACKET INSPECT · LAB</span>
+              </div>
+              <div class="floating-node floating-node-bottom motion-layer" aria-hidden="true">
+                <span class="node-dot node-dot-teal"></span>
+                <span>ISOLATED BOUNDARY</span>
+              </div>
+
+              <div class="hero-scene-frame" id="hero-scene-frame">
+                <!-- Built-in Isometric Server Core Fallback SVG (visible if external images are offline) -->
+                <svg class="hero-fallback-svg" viewBox="0 0 800 600" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#0AD9F8" stop-opacity="0.32" />
+                      <stop offset="55%" stop-color="#006877" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#080F11" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="rackGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1E2729" />
+                      <stop offset="100%" stop-color="#0C1315" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="600" fill="#080F11" />
+                  <circle cx="400" cy="300" r="240" fill="url(#coreGlow)" />
+                  <!-- Perspective floor grid -->
+                  <path d="M80 490 L720 490 M130 450 L670 450 M180 410 L620 410 M240 370 L560 370" stroke="#1E2C30" stroke-width="1" />
+                  <path d="M400 350 L400 540 M310 360 L180 540 M490 360 L620 540 M250 370 L60 510 M550 370 L740 510" stroke="#1A2629" stroke-width="1" />
+                  <!-- Side Server Racks -->
+                  <rect x="175" y="185" width="76" height="205" rx="6" fill="url(#rackGrad)" stroke="#2F3B3E" />
+                  <rect x="549" y="185" width="76" height="205" rx="6" fill="url(#rackGrad)" stroke="#2F3B3E" />
+                  <g stroke="#0AD9F8" stroke-opacity="0.45" stroke-width="2">
+                    <line x1="192" y1="215" x2="234" y2="215" />
+                    <line x1="192" y1="235" x2="220" y2="235" />
+                    <line x1="192" y1="255" x2="234" y2="255" />
+                    <line x1="566" y1="215" x2="608" y2="215" />
+                    <line x1="580" y1="235" x2="608" y2="235" />
+                    <line x1="566" y1="255" x2="608" y2="255" />
+                  </g>
+                  <!-- Central Core Monolith -->
+                  <rect x="336" y="140" width="128" height="270" rx="10" fill="#111A1C" stroke="#3B494C" stroke-width="1.5" />
+                  <rect x="352" y="162" width="96" height="226" rx="6" fill="#0B1113" stroke="#0AD9F8" stroke-opacity="0.35" />
+                  <circle cx="400" cy="275" r="34" stroke="#9FEDFF" stroke-opacity="0.65" stroke-width="1.5" fill="#0AD9F8" fill-opacity="0.08" />
+                  <circle cx="400" cy="275" r="14" fill="#0AD9F8" fill-opacity="0.7" />
+                </svg>
+
+                <!-- Local 3-Layer 3D Server Core Sequence -->
+                <img
+                  id="hero-img-start"
+                  src="./assets/hero-core-01.webp"
+                  width="1152"
+                  height="864"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  alt="Secure server core inside a dark brushed-metal data center with a faint glass security boundary"
+                  class="motion-layer hero-seq-img"
+                  style="opacity: 1; transform: scale(1);"
+                >
+                <img
+                  id="hero-img-mid"
+                  src="./assets/hero-core-02.webp"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
+                  alt="Closer view of the server core with fine cyan data paths connecting surrounding network racks"
+                  class="motion-layer hero-seq-img"
+                  style="opacity: 0; transform: scale(1);"
+                >
+                <img
+                  id="hero-img-end"
+                  src="./assets/hero-core-03.webp"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
+                  alt="Close view of the server core enclosed in a complete translucent glass security shield"
+                  class="motion-layer hero-seq-img"
+                  style="opacity: 0; transform: scale(1);"
+                >
+
+                <!-- Editorial Frame Scrims -->
+                <div class="hero-frame-scrim-1" aria-hidden="true"></div>
+                <div class="hero-frame-scrim-2" aria-hidden="true"></div>
+
+                <!-- Vector Data-Path & Hexagonal Shield Pulse Overlay -->
+                <svg id="hero-vector-overlay" class="hero-vector-overlay" viewBox="0 0 800 600" fill="none" aria-hidden="true">
+                  <g id="vector-data-paths" style="opacity: 0;">
+                    <path d="M90 420 L250 420 L310 340" stroke="#0AD9F8" stroke-width="1.35" stroke-opacity="0.6" />
+                    <path d="M710 420 L550 420 L490 340" stroke="#0AD9F8" stroke-width="1.35" stroke-opacity="0.6" />
+                    <path d="M120 190 L265 190 L325 255" stroke="#9FEDFF" stroke-width="1.1" stroke-opacity="0.5" />
+                    <path d="M680 190 L535 190 L475 255" stroke="#9FEDFF" stroke-width="1.1" stroke-opacity="0.5" />
+                    <circle cx="250" cy="420" r="3.5" fill="#0AD9F8" />
+                    <circle cx="550" cy="420" r="3.5" fill="#0AD9F8" />
+                    <circle cx="265" cy="190" r="3" fill="#9FEDFF" />
+                    <circle cx="535" cy="190" r="3" fill="#9FEDFF" />
+                  </g>
+                  <g id="vector-shield-pulse" style="opacity: 0; transform-box: fill-box; transform-origin: center;">
+                    <polygon points="400,118 548,204 548,376 400,462 252,376 252,204" stroke="#9FEDFF" stroke-width="1.6" stroke-opacity="0.75" fill="rgba(10, 217, 248, 0.04)" />
+                    <polygon points="400,148 522,219 522,361 400,432 278,361 278,219" stroke="#0AD9F8" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="6 6" fill="none" />
+                  </g>
+                </svg>
+
+                <!-- Stage Readout Pill -->
+                <div class="stage-readout-pill">
+                  <span class="stage-dot" aria-hidden="true"></span>
+                  <span id="stage-readout" class="stage-readout-text">01 · OVERVIEW</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar: Scroll Cue + Sequence Scrubber -->
+        <div class="container hero-bottom-bar">
+          <a href="#about" id="scroll-cue" class="scroll-cue">
+            <span class="scroll-cue-mouse" aria-hidden="true">
+              <span class="scroll-cue-wheel"></span>
+            </span>
+            <span class="scroll-cue-text">Scroll to explore</span>
+          </a>
+
+          <div class="scrubber-group" role="group" aria-label="Hero sequence stage selector">
+            <button type="button" data-scrub="0" class="scrub-btn is-active">01</button>
+            <button type="button" data-scrub="0.5" class="scrub-btn">02</button>
+            <button type="button" data-scrub="1" class="scrub-btn">03</button>
+            <span class="scrubber-divider" aria-hidden="true"></span>
+            <button type="button" id="reduced-motion-toggle" class="scrub-toggle" aria-pressed="false">Static</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. ABOUT SECTION
+         ================================================================ -->
+    <section id="about" aria-labelledby="about-heading" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow-label">About</span>
+          <h2 id="about-heading" class="section-title">Early-career security mindset.</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Academic Identity Card (photo is shown in the intro circle; set it in data/portfolio-data.js) -->
+          <aside class="about-portrait-card glass-panel tilt-card reveal" data-tilt>
+            <div class="identity-details">
+              <div class="identity-name-row">
+                <h3 class="identity-name" id="about-name">Arpit Kumar</h3>
+              </div>
+              <p class="identity-program" id="about-degree">[B.S. / B.Tech in Cybersecurity or Computer Science — Placeholder]</p>
+              <dl class="identity-meta-list">
+                <div class="identity-meta-item">
+                  <dt>University</dt>
+                  <dd id="about-university">Netaji Shubhas University</dd>
+                </div>
+                <div class="identity-meta-item">
+                  <dt>Standing</dt>
+                  <dd id="about-year">First-Year Undergraduate</dd>
+                </div>
+                <div class="identity-meta-item">
+                  <dt>Location</dt>
+                  <dd id="about-location">Jamshedpur, India</dd>
+                </div>
+                <div class="identity-meta-item">
+                  <dt>Status</dt>
+                  <dd id="about-availability">Open to Entry-Level Security Internships</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Bio & Highlights -->
+          <div class="about-content-col">
+            <div class="bio-stack glass-panel reveal" id="about-bio">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="highlights-grid" id="about-highlights">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. SKILLS & CERTIFICATES SECTION
+         ================================================================ -->
+    <section id="skills" aria-labelledby="skills-heading" class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="eyebrow-label">Capabilities &amp; Learning</span>
+            <h2 id="skills-heading" class="section-title">Technical Foundations &amp; Progress</h2>
+            <p class="section-subtitle">
+              Core concepts, coursework, and hands-on tools practiced across defensive labs and security scripts.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="edit-skills-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>Edit Skills &amp; Graphs</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Skill Level & Performance Graphs -->
+        <div class="analytics-grid reveal" id="skills-analytics">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Certificates Subsection (Easy to add time-to-time) -->
+        <div id="certificates" class="certificates-block reveal">
+          <div class="certificates-header">
+            <div>
+              <span class="eyebrow-label">Credentials</span>
+              <h3 class="subsection-title">Certificates &amp; Training</h3>
+              <p class="subsection-copy">
+                Completed courses, hands-on lab credentials, and certifications in progress.
+              </p>
+            </div>
+            <div class="certificates-controls">
+              <div class="filter-pills" role="group" aria-label="Filter certificates" id="cert-filters">
+                <button type="button" class="filter-pill is-active" data-cert-filter="all">All</button>
+                <button type="button" class="filter-pill" data-cert-filter="completed">Verified / Earned</button>
+                <button type="button" class="filter-pill" data-cert-filter="sample">Sample Placeholders</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-certificate-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Certificate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="certificates-grid" id="certificates-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. EXPERIENCE SECTION
+         ================================================================ -->
+    <section id="experience" aria-labelledby="experience-heading" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow-label">Experience</span>
+          <h2 id="experience-heading" class="section-title">Internship &amp; Practical Work</h2>
+          <p class="section-subtitle">
+            Early-career security exposure focused on alert review, documentation, and collaborative learning.
+          </p>
+        </div>
+
+        <div class="experience-list" id="experience-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. PROJECTS SECTION
+         ================================================================ -->
+    <section id="projects" aria-labelledby="projects-heading" class="section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="eyebrow-label">Selected Work</span>
+            <h2 id="projects-heading" class="section-title">Cybersecurity Projects &amp; Labs</h2>
+            <p class="section-subtitle">
+              Hands-on labs and scripting builds across network defense, log analysis, vulnerability assessment, and security awareness.
+            </p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter projects by category" id="project-filters">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. CYBERSECURITY GUIDE & LEARNING APPROACH SLIDES
+         ================================================================ -->
+    <section id="cyber-guide" aria-labelledby="guide-heading" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="eyebrow-label" id="guide-eyebrow">Cybersecurity Field Notes</span>
+            <h2 id="guide-heading" class="section-title">Understanding Cybersecurity &amp; How to Start</h2>
+            <p class="section-subtitle" id="guide-subheading">
+              A concise 3-slide overview of what cybersecurity engineering covers, how beginners can approach it step by step, and the habits that matter most.
+            </p>
+          </div>
+          <div class="guide-counter-pill" aria-live="polite">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span id="guide-slide-counter">SLIDE 01 / 03</span>
+          </div>
+        </div>
+
+        <div class="guide-shell glass-panel reveal">
+          <div class="guide-toolbar">
+            <div class="guide-tab-list" role="tablist" aria-label="Cybersecurity guide slides" id="guide-tabs">
+              <!-- Populated dynamically by app.js -->
+            </div>
+            <div class="guide-nav-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="guide-prev-btn" aria-label="Previous slide">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+                <span>Prev</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="guide-next-btn" aria-label="Next slide">
+                <span>Next</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="guide-stage" id="cyber-slides-stage" role="tabpanel" aria-live="polite">
+            <!-- Active slide populated dynamically by app.js -->
+          </div>
+
+          <div class="guide-footer-bar">
+            <div class="guide-dots" id="guide-dots" role="group" aria-label="Slide indicators">
+              <!-- Populated dynamically by app.js -->
+            </div>
+            <span class="guide-hint">Use tabs, Prev / Next, or arrow keys to switch slides</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       6. CONTACT & FOOTER
+       ================================================================ -->
+  <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left: Direct Contact & Profiles -->
+        <div class="contact-info reveal">
+          <span class="eyebrow-label">Contact</span>
+          <h2 id="contact-heading" class="section-title">Let’s connect.</h2>
+          <p class="contact-lead" id="contact-subheading">
+            Open to entry-level cybersecurity internships, student research collaborations, and conversations with security engineers.
+          </p>
+
+          <div class="contact-direct-card glass-panel">
+            <div class="contact-email-row">
+              <div>
+                <span class="meta-key">Direct Email (Placeholder)</span>
+                <a href="mailto:your.email@university.edu" class="contact-email-link" id="contact-email-link">your.email@university.edu</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-cta-pair">
+              <button type="button" class="btn btn-primary btn-sm" data-open-booking>Book a Meet</button>
+              <a href="./assets/resume-placeholder.html" download="Arpit_Kumar_Cybersecurity_Resume.html" class="btn btn-secondary btn-sm" id="footer-resume-link">Download Resume</a>
+            </div>
+          </div>
+
+          <div class="profile-links-grid" id="profile-links-grid" aria-label="Professional profiles">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Right: Accessible Contact Form -->
+        <div class="contact-form-panel glass-panel reveal">
+          <h3 class="form-title">Send a message</h3>
+          <p class="form-subtitle">Messages use your configured form endpoint or fall back cleanly to your default mail client.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" autocomplete="name" required placeholder="Alex Rivera">
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" required placeholder="alex@company.com">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-topic">Topic</label>
+              <select id="contact-topic" name="topic">
+                <option value="Internship Opportunity">Internship Opportunity</option>
+                <option value="Project Discussion">Project Discussion</option>
+                <option value="Mentorship / Coffee Chat">Mentorship / Coffee Chat</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required placeholder="Share a brief note about your team, project, or question..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Send Message</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <span class="form-status" id="contact-form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="copyright-text" id="copyright-text">
+          &copy; 2026 Arpit Kumar · Cybersecurity Engineering Portfolio
+        </p>
+        <div class="footer-utility-links">
+          <button type="button" class="footer-text-btn" id="open-editor-btn" title="Shortcut: Ctrl + Shift + E">
+            Edit Portfolio Data &amp; Certificates
+          </button>
+          <a href="#top" class="footer-text-btn">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODAL 1: BOOK A MEET
+       ================================================================ -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+    <div class="modal-panel glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-label">Schedule</span>
+          <h3 id="booking-modal-title" class="modal-title">Book a Meet</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="booking-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-note" id="booking-modal-note">
+          Placeholder scheduling view — connect your Cal.com, Calendly, or university email link in <code>data/portfolio-data.js</code>.
+        </p>
+
+        <div class="booking-slots">
+          <label class="slot-option">
+            <input type="radio" name="meet-type" value="15-min Intro Call" checked>
+            <span class="slot-card">
+              <strong>15-min Intro Call</strong>
+              <span>Quick introduction for internship roles or referrals</span>
+            </span>
+          </label>
+          <label class="slot-option">
+            <input type="radio" name="meet-type" value="30-min Project Walkthrough">
+            <span class="slot-card">
+              <strong>30-min Project Walkthrough</strong>
+              <span>Deep dive into home lab setup, scripts, or coursework</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="modal-actions-row" id="booking-actions-row">
+          <a href="mailto:your.email@university.edu?subject=Meeting%20Request" class="btn btn-primary" id="booking-confirm-link">
+            Request Time via Email
+          </a>
+          <button type="button" class="btn btn-secondary" id="booking-copy-email-btn">Copy Email Address</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 2: PROJECT CASE STUDY
+       ================================================================ -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+    <div class="modal-panel modal-panel-lg glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-label" id="project-modal-category">CASE STUDY</span>
+          <h3 id="project-modal-title" class="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="project-modal" aria-label="Close case study">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="project-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 3: EDITABLE DATA & CERTIFICATE MANAGER
+       ================================================================ -->
+  <div class="modal-backdrop" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" hidden>
+    <div class="modal-panel modal-panel-xl glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-label">Time-to-Time Updates</span>
+          <h3 id="editor-modal-title" class="modal-title">Portfolio Data &amp; Certificate Manager</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="editor-modal" aria-label="Close data manager">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="editor-tabs" role="tablist" aria-label="Data editor sections">
+        <button type="button" class="editor-tab is-active" role="tab" aria-selected="true" data-editor-tab="certificates">Certificates</button>
+        <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="skills">Skills &amp; Graphs</button>
+        <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="profile">Profile &amp; Contact</button>
+        <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="experience">Experience</button>
+        <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="projects">Projects</button>
+        <button type="button" class="editor-tab" role="tab" aria-selected="false" data-editor-tab="export">Export / Reset</button>
+      </div>
+
+      <div class="modal-body editor-body" id="editor-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/portfolio-data.js"></script>
+  <script src="./js/app.js"></script>
+  <script type="module" src="./js/hero-interactions.js"></script>
+  <!-- Below-the-fold motion (Lenis, scroll reveals, card glow) loads after the hero has painted -->
+  <script type="module">
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    const load = () => idle(() => { import("./js/scroll-motion.js"); import("./js/cursor-fx.js"); });
+    if (document.readyState === "complete") load(); else addEventListener("load", load, { once: true });
+  </script>
+  <script type="module" src="./js/hero-mask-reveal.js"></script>
+</body>
+</html>
+
